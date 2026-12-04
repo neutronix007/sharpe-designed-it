@@ -514,8 +514,8 @@ export default function AIAgency() {
       </motion.div>
 
       <SEO
-        title="Sharpe Designed It | Websites & Landing Pages, Accra"
-        description="Custom landing pages and websites built to convert. Beautiful design, smooth animations, and fast performance. We help brands stand out online."
+        title="Website Design in Accra, Ghana | Sharpe Designed It"
+        description="We build business websites in Accra, Ghana. Ready in 2 days, with your own web address, a WhatsApp button and Google Maps. Message us on WhatsApp."
         image="/og/agency.jpg"
         path="/agency"
       />
@@ -538,7 +538,7 @@ export default function AIAgency() {
             className="relative z-50 text-center order-2 space-y-2 -mt-16 md:-mt-28"
           >
             <h1 className="text-[6vw] md:text-[3.8vw] font-tech font-bold leading-tight tracking-tight uppercase max-w-5xl mx-auto">
-              We Build Killer<br />Landing Pages
+              Websites for<br />Businesses in Accra
             </h1>
           </motion.div>
 
@@ -550,8 +550,8 @@ export default function AIAgency() {
             className="max-w-xl space-y-3 text-center order-3"
           >
             <p className="text-[10px] md:text-[11px] leading-relaxed text-white/50 uppercase tracking-widest font-light px-4">
-              We build landing pages that convert. Beautiful design. Smooth animations. Fast load times.
-              Everything your brand needs to stand out and drive results.
+              Your business website, ready in 2 days. Your own web address, a WhatsApp button and Google Maps,
+              so customers can find you and message you.
             </p>
           </motion.div>
 
@@ -815,7 +815,7 @@ export default function AIAgency() {
             <div className="space-y-4">
               <div className="text-[10px] font-bold text-[#00ff00] uppercase tracking-[0.4em]">SHARPE.DESIGNED.IT</div>
               <p className="text-[9px] text-white/30 uppercase leading-relaxed tracking-widest">
-                Clifford Sharpe — Designer. We build landing pages and websites that drive real results for startups and brands.
+                Clifford Sharpe — Designer. We build business websites in Accra, Ghana, ready in days.
               </p>
             </div>
 

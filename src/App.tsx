@@ -15,6 +15,7 @@ const AIAgency = lazy(() => import("./components/AIAgency"));
 const Archive  = lazy(() => import("./components/Archive"));
 const Promo    = lazy(() => import("./components/Promo"));
 const Company  = lazy(() => import("./components/Company"));
+const Privacy  = lazy(() => import("./components/Privacy"));
 
 // main.tsx loads the promo page before the first render when someone lands on /promo, and passes it in
 // here, so it renders straight away instead of flashing an empty screen while the code downloads.
@@ -160,6 +161,16 @@ function AppContent({ promoPage: PromoPage }: { promoPage?: ComponentType }) {
                   <Promo />
                 </Suspense>
               )
+            }
+          />
+
+          {/* Privacy policy — linked from the footer and the request forms */}
+          <Route
+            path="/privacy"
+            element={
+              <Suspense fallback={<div className="min-h-screen bg-black" />}>
+                <Privacy />
+              </Suspense>
             }
           />
 

@@ -309,6 +309,10 @@ export default function Company() {
                   </Field>
 
                   <ValidationError errors={state.errors} className="text-xs text-red-400" />
+                  <p className="text-[10px] text-white/40 font-sans leading-relaxed">
+                    We only use your details to reply to your request. See our <a href="/privacy" className="underline hover:text-white">privacy policy</a>.
+                  </p>
+
                   <button type="submit" disabled={state.submitting} className="w-full bg-[#00ff00] text-black py-4 text-[11px] font-bold uppercase tracking-[0.25em] hover:bg-white transition-colors disabled:opacity-60">
                     {state.submitting ? "Sending…" : "Send our brief"}
                   </button>

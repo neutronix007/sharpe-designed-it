@@ -31,8 +31,8 @@ const pages = [
   },
   {
     file: "agency.html",
-    title: "Sharpe Designed It | Websites & Landing Pages, Accra",
-    description: "High-converting landing pages and digital experiences built for brands that mean business.",
+    title: "Website Design in Accra, Ghana | Sharpe Designed It",
+    description: "We build business websites in Accra, Ghana. Ready in 2 days, with your own web address, a WhatsApp button and Google Maps. Message us on WhatsApp.",
     image: "https://cliffordsharpe.com/og/agency.jpg",
     url: "https://cliffordsharpe.com/agency",
   },
@@ -42,6 +42,13 @@ const pages = [
     description: "Professional websites for companies in Ghana: up to 6 pages, quote form, business email on your domain and Google setup. From GH₵3,500, ready in 7–10 days.",
     image: "https://cliffordsharpe.com/og/agency.jpg",
     url: "https://cliffordsharpe.com/company",
+  },
+  {
+    file: "privacy.html",
+    title: "Privacy Policy | Sharpe Designed It",
+    description: "What information Sharpe Designed It collects when you visit the site or send a request, what we use it for, and how to ask us to delete it.",
+    image: "https://cliffordsharpe.com/og/agency.jpg",
+    url: "https://cliffordsharpe.com/privacy",
   },
   {
     file: "promo.html",
@@ -54,6 +61,9 @@ const pages = [
 
 function swap(html, page) {
   return html
+    // canonical link (the browser adds one later, but search engines read this static copy first)
+    .replace("</head>", `    <link rel="canonical" href="${page.url}" />
+  </head>`)
     // <title>
     .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
     // og:title
@@ -139,11 +149,82 @@ function promoExtras(html) {
     .replace('<div id="root"></div>', `<div id="root">${PROMO_QUICK_LOOK}</div>`);
 }
 
+// ── Structured data: tells Google what the business is and where ──
+const BUSINESS_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Sharpe Designed It",
+  description: "Web design studio in Accra, Ghana. Business websites and landing pages built in days, with WhatsApp ordering and Google setup.",
+  url: "https://cliffordsharpe.com/agency",
+  logo: "https://cliffordsharpe.com/logo.jpg",
+  image: "https://cliffordsharpe.com/og/agency.jpg",
+  telephone: "+233591974504",
+  email: "info@cliffordsharpe.com",
+  founder: { "@type": "Person", name: "Clifford Sharpe" },
+  address: { "@type": "PostalAddress", addressLocality: "Accra", addressCountry: "GH" },
+  areaServed: { "@type": "Country", name: "Ghana" },
+  serviceType: ["Website design", "Landing page design", "Business website development"],
+};
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Clifford Sharpe",
+  jobTitle: "Motion & Visual Identity Designer",
+  url: "https://cliffordsharpe.com/",
+  worksFor: { "@type": "Organization", name: "Sharpe Designed It" },
+};
+const schemaFor = {
+  "index.html": PERSON_SCHEMA,
+  "agency.html": BUSINESS_SCHEMA,
+  "company.html": BUSINESS_SCHEMA,
+  "promo.html": BUSINESS_SCHEMA,
+};
+
+// Plain text inside #root, so crawlers and link previews that don't run JavaScript still see real content.
+// React replaces it as soon as the page loads. (/promo has its own richer quick look.)
+const crawlerText = {
+  "index.html": ["Clifford Sharpe: Motion & Visual Identity Designer", "Brand identities, motion graphics and social media design, plus websites and landing pages for businesses in Accra, Ghana."],
+  "agency.html": ["Website Design in Accra, Ghana", "Sharpe Designed It builds business websites in Accra, ready in 2 days: your own web address, a WhatsApp button and Google Maps. Message us on WhatsApp 059 197 4504."],
+  "company.html": ["Company Websites in Ghana", "Professional websites for companies in Ghana: up to 6 pages, quote form, business email on your domain and Google setup. From GH₵3,500."],
+  "projects.html": ["Projects", "Motion graphics, brand identities and social media campaigns by Clifford Sharpe."],
+  "experience.html": ["Experience", "Design career spanning Zeme Inc, Beda Consult, Onyin Technologies and global freelance work."],
+  "archive.html": ["Archive", "Every project by Clifford Sharpe: motion graphics, brand identities, social media design and more."],
+  "privacy.html": ["Privacy Policy", "What information Sharpe Designed It collects, what we use it for, and how to ask us to delete it."],
+};
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function addSeoExtras(html, page) {
+  const schema = schemaFor[page.file];
+  if (schema) {
+    html = html.replace("</head>", `    <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  </head>`);
+  }
+  const text = crawlerText[page.file];
+  if (text && page.file !== "promo.html") {
+    html = html.replace(
+      '<div id="root"></div>',
+      `<div id="root"><main style="background:#000;color:#fff;min-height:100vh;padding:24px;font-family:system-ui,sans-serif"><h1>${esc(text[0])}</h1><p>${esc(text[1])}</p></main></div>`
+    );
+  }
+  return html;
+}
+
 for (const page of pages) {
   let html = swap(base, page);
+  html = addSeoExtras(html, page);
   if (page.file === "promo.html") html = promoExtras(html);
   writeFileSync(`${distDir}/${page.file}`, html, "utf-8");
   console.log(`✓ Generated dist/${page.file}`);
+}
+
+// The home page (dist/index.html) gets a canonical, structured data and crawler text too
+{
+  const homeUrl = "https://cliffordsharpe.com/";
+  let home = base.replace("</head>", `    <link rel="canonical" href="${homeUrl}" />
+  </head>`);
+  home = addSeoExtras(home, { file: "index.html" });
+  writeFileSync(`${distDir}/index.html`, home, "utf-8");
+  console.log("✓ Updated dist/index.html");
 }
 
 // The build manifest is only needed here; don't publish it with the site

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 
 const BASE_URL = "https://cliffordsharpe.com";
@@ -13,12 +14,23 @@ export default function SEO({ title, description, image, path }: SEOProps) {
   const url      = `${BASE_URL}${path}`;
   const imageUrl = image.startsWith("http") ? image : `${BASE_URL}${image}`;
 
+  // The build bakes a canonical link into each page's HTML for search engines. Keep that one tag and
+  // update it on page changes, rather than letting Helmet add a second copy.
+  useEffect(() => {
+    let el = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!el) {
+      el = document.createElement("link");
+      el.rel = "canonical";
+      document.head.appendChild(el);
+    }
+    el.href = url;
+  }, [url]);
+
   return (
     <Helmet>
       {/* Primary */}
       <title>{title}</title>
       <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
 
       {/* Open Graph — LinkedIn, Facebook, Discord, Slack, WhatsApp */}
       <meta property="og:type"        content="website" />

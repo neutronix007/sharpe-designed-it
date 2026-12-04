@@ -497,6 +497,10 @@ export default function Promo() {
                     </ol>
                   </div>
 
+                  <p className="text-[10px] text-white/40 font-sans leading-relaxed">
+                    We only use your details to reply to your request. See our <a href="/privacy" className="underline hover:text-white">privacy policy</a>.
+                  </p>
+
                   <button
                     type="submit"
                     disabled={state.submitting}
